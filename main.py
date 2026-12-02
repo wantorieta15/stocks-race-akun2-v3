@@ -30,7 +30,6 @@ environment reads: the same bars always produce the same orders.
 """
 
 import json
-import math
 import sys
 
 LOOKBACK = 180        # SMA / Bollinger window (bars)
@@ -88,7 +87,7 @@ class Tape:
         window = self.closes[-LOOKBACK:]
         mean = sum(window) / len(window)
         var = sum((x - mean) * (x - mean) for x in window) / len(window)
-        sd = math.sqrt(var)
+        sd = var ** 0.5
         z = (self.closes[-1] - mean) / sd if sd else 0.0
         dip = (mean - self.closes[-1]) / mean * 10_000.0
         return mean, z, dip
